@@ -20,7 +20,7 @@
     <h1>Cadastrar produto</h1>
 
     <!-- os campos são os mesmos do POST /produtos da API -->
-    <form class="formulario">
+    <form id="form-produto" class="formulario">
       <label for="tipo">Tipo</label>
       <select id="tipo" name="tipo">
         <option value="Produto">Produto</option>
@@ -42,10 +42,12 @@
 
       <button type="submit">Cadastrar</button>
     </form>
+    <p id="aviso" role="status"></p>
   </main>
 
   <footer>
     <p>Loja de Roupas · projeto da disciplina de Coding · Senac 2026.2</p>
   </footer>
+  <script src="cadastro.js"></script>
 </body>
 </html>
