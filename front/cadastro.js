@@ -1,22 +1,23 @@
-// Etapa 21: o formulário valida antes de enviar (Aula 12)
+// Etapa 23: o formulário grava no banco pelo POST (Aula 13)
+const API = "http://127.0.0.1:8000";
 const form = document.querySelector("#form-produto");
 const aviso = document.querySelector("#aviso");
+const campo = (id) => document.querySelector(id).value;
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-
-  const nome = document.querySelector("#nome").value.trim();
-  const preco = Number(document.querySelector("#preco").value);
-
-  if (nome === "") {
-    aviso.textContent = "Informe o nome do produto.";
+  const dados = { tipo: campo("#tipo"), nome: campo("#nome").trim(),
+                  preco: Number(campo("#preco")), tamanho: campo("#tamanho") };
+  const resposta = await fetch(`${API}/produtos`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(dados),
+  });
+  const corpo = await resposta.json();
+  if (!resposta.ok) {
+    aviso.textContent = `Não cadastrou: ${corpo.detail}`;
     return;
   }
-  if (!(preco > 0)) {
-    aviso.textContent = "O preço precisa ser maior que zero.";
-    return;
-  }
-
-  aviso.textContent = "Produto válido. Na Aula 13 ele vai para o banco.";
+  aviso.textContent = `${corpo.nome} cadastrado com o número ${corpo.id}.`;
   form.reset();
 });
