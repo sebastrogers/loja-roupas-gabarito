@@ -11,7 +11,12 @@ pip install -r requirements.txt
 pytest -v
 fastapi dev api.py              # abre a API em http://127.0.0.1:8000/docs
                                  # os produtos ficam gravados em loja.db
-                                 # os produtos ficam gravados em loja.db
+```
+
+Em outro terminal, as páginas (a vitrine fala com a API):
+
+```bash
+python -m http.server 5500 --directory front   # abra http://127.0.0.1:5500
 ```
 
 ![testes](https://github.com/SEU-USUARIO/loja-roupas/actions/workflows/testes.yml/badge.svg)
@@ -37,3 +42,6 @@ fastapi dev api.py              # abre a API em http://127.0.0.1:8000/docs
 | `front/cadastro.html` | o formulário de cadastro, acessível | 11 |
 | `front/estilo.css` | o visual: Flexbox, Grid e telas pequenas | 11 |
 | `tests/test_front.py` | checagens de estrutura e acessibilidade das páginas | 11 |
+| `front/app.js` | a vitrine desenhada por JavaScript, com busca, buscando os produtos na API | 12 e 13 |
+| `front/cadastro.js` | o formulário que valida e grava no banco pelo POST | 12 e 13 |
+| `tests/test_cors.py` | a API aceita as páginas da porta 5500 e recusa outras origens | 13 |

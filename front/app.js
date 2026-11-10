@@ -1,10 +1,11 @@
-// Etapa 22: a vitrine busca os produtos na API (Aula 13)
+// Etapas 22 e 24: a vitrine busca os produtos na API e mostra o que está acontecendo (Aula 13)
 const API = "http://127.0.0.1:8000";
 
 let produtos = [];          // agora vem da API
 
 const vitrine = document.querySelector("#vitrine");
 const busca = document.querySelector("#busca");
+const estado = document.querySelector("#estado");
 
 function montarCard(p) {
   const art = document.createElement("article");
@@ -20,9 +21,19 @@ function desenhar(lista) {
 }
 
 async function carregar() {
-  const resposta = await fetch(`${API}/produtos`);
-  produtos = await resposta.json();
-  desenhar(produtos);
+  estado.textContent = "Carregando produtos...";
+  try {
+    const resposta = await fetch(`${API}/produtos`);
+    if (!resposta.ok) {
+      throw new Error(`a API respondeu ${resposta.status}`);
+    }
+    produtos = await resposta.json();
+    desenhar(produtos);
+    estado.textContent = produtos.length === 0 ? "Nenhum produto cadastrado ainda." : "";
+  } catch (erro) {
+    estado.textContent = "Não foi possível falar com a API. Ela está ligada?";
+    console.error(erro);
+  }
 }
 
 busca.addEventListener("input", (e) => {
