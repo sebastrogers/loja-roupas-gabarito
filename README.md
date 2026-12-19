@@ -19,7 +19,7 @@ Em outro terminal, as páginas (a vitrine fala com a API):
 python -m http.server 5500 --directory front   # abra http://127.0.0.1:5500
 ```
 
-![testes](https://github.com/SEU-USUARIO/loja-roupas/actions/workflows/testes.yml/badge.svg)
+![testes](https://github.com/sebastrogers/loja-roupas-gabarito/actions/workflows/testes.yml/badge.svg)
 
 ## O que tem aqui
 
